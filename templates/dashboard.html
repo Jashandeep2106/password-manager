@@ -1,0 +1,287 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="dashboard-grid fade-in">
+    <!-- Sidebar: Filters & Password Generator -->
+    <aside class="sidebar-panel">
+        <!-- Add New Password Trigger -->
+        <button class="btn btn-primary" onclick="openModal('add-modal')" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block;">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add New Password
+        </button>
+
+        <!-- Categories Filter Panel -->
+        <div class="glass-panel" style="padding: 1.25rem;">
+            <h3 style="font-family: var(--font-header); font-size: 1.1rem; margin-bottom: 1rem; color: var(--color-primary);">Categories</h3>
+            <ul class="cat-list">
+                <li class="cat-item active" id="cat-all" onclick="filterCategory('all')">
+                    <button>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block;">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            All Entries
+                        </span>
+                        <span class="cat-count" id="count-all">0</span>
+                    </button>
+                </li>
+                <li class="cat-item" id="cat-work" onclick="filterCategory('Work')">
+                    <button>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block;">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            Work
+                        </span>
+                        <span class="cat-count" id="count-work">0</span>
+                    </button>
+                </li>
+                <li class="cat-item" id="cat-personal" onclick="filterCategory('Personal')">
+                    <button>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block;">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Personal
+                        </span>
+                        <span class="cat-count" id="count-personal">0</span>
+                    </button>
+                </li>
+                <li class="cat-item" id="cat-finance" onclick="filterCategory('Finance')">
+                    <button>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block;">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                            Finance
+                        </span>
+                        <span class="cat-count" id="count-finance">0</span>
+                    </button>
+                </li>
+                <li class="cat-item" id="cat-social" onclick="filterCategory('Social')">
+                    <button>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            Social
+                        </span>
+                        <span class="cat-count" id="count-social">0</span>
+                    </button>
+                </li>
+                <li class="cat-item" id="cat-other" onclick="filterCategory('Other')">
+                    <button>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block;">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                            Other
+                        </span>
+                        <span class="cat-count" id="count-other">0</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Inline Password Generator -->
+        <div class="glass-panel" style="padding: 1.25rem;">
+            <h3 style="font-family: var(--font-header); font-size: 1.1rem; margin-bottom: 1rem; color: var(--color-primary);">Password Generator</h3>
+            
+            <div class="generator-result">
+                <input type="text" id="gen-password-display" class="input-control" readonly placeholder="Click Generate">
+                <button class="btn btn-secondary btn-sm" onclick="copyGeneratedPassword()">Copy</button>
+            </div>
+            
+            <div class="generator-row">
+                <span>Length: <strong id="len-label">16</strong></span>
+                <input type="range" id="gen-length" min="6" max="32" value="16" style="width: 120px;" oninput="document.getElementById('len-label').textContent=this.value">
+            </div>
+            
+            <div class="checkbox-group">
+                <label class="checkbox-item">
+                    <input type="checkbox" id="gen-upper" checked> ABC
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="gen-lower" checked> abc
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="gen-digits" checked> 123
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="gen-symbols" checked> #$&
+                </label>
+            </div>
+            
+            <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="generatePasswordInline()">Generate</button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area: Credentials list -->
+    <section class="vault-panel">
+        <div class="vault-header">
+            <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; display: inline-block;">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="vault-search" class="input-control" placeholder="Search service or username..." oninput="searchVault(this.value)" style="padding-left: 2.25rem;">
+            </div>
+            <div style="font-size: 0.9rem; color: var(--color-text-muted);" id="vault-summary-text">
+                Showing <strong id="visible-count">0</strong> entries
+            </div>
+        </div>
+
+        <!-- Vault Grid -->
+        <div class="vault-grid" id="vault-grid">
+            {% if credentials %}
+                {% for c in credentials %}
+                <div class="cred-card {% if c.tampered %}tampered{% endif %} fade-in" 
+                     data-id="{{ c.id }}" 
+                     data-service="{{ c.service_name }}" 
+                     data-username="{{ c.username }}" 
+                     data-category="{{ c.category }}">
+                    
+                    <span class="cred-badge">{{ c.category }}</span>
+                    <h4 class="cred-title" title="{{ c.service_name }}">{{ c.service_name }}</h4>
+                    
+                    <div class="cred-details">
+                        <div class="cred-row">
+                            <span class="cred-label">Username</span>
+                            <span class="cred-val">{{ c.username }}</span>
+                        </div>
+                        <div class="cred-row">
+                            <span class="cred-label">Password</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="cred-val password-val" id="password-text-{{ c.id }}" data-pass="{{ c.password }}">••••••••</span>
+                                <button class="btn btn-secondary btn-sm" onclick="togglePasswordVisibility({{ c.id }})" style="padding: 0.2rem 0.4rem; font-size: 0.75rem;">Show</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cred-actions">
+                        {% if c.tampered %}
+                            <button class="btn btn-secondary btn-sm disabled-action" onclick="showTamperAlert()">Copy</button>
+                            <button class="btn btn-secondary btn-sm disabled-action" onclick="showTamperAlert()">Edit</button>
+                        {% else %}
+                            <button class="btn btn-secondary btn-sm" onclick="copyPasswordToClipboard({{ c.id }}, this)">Copy</button>
+                            <button class="btn btn-secondary btn-sm" onclick="openEditModal({{ c.id }}, '{{ c.service_name|escape }}', '{{ c.username|escape }}', '{{ c.password|escape }}', '{{ c.category|escape }}')">Edit</button>
+                        {% endif %}
+                        <button type="button" class="btn btn-danger btn-sm delete-btn-confirm" id="delete-btn-{{ c.id }}" onclick="triggerDeleteConfirm({{ c.id }})">Delete</button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="glass-panel" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);" id="empty-state">
+                    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">No passwords saved yet.</p>
+                    <p style="font-size: 0.9rem;">Click "Add New Password" to secure your first credential.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<!-- Add Credential Modal -->
+<div class="modal" id="add-modal">
+    <div class="modal-content glass-panel fade-in">
+        <div class="modal-header">
+            <h3 class="modal-title">Add New Password</h3>
+            <button class="close-btn" onclick="closeModal('add-modal')">&times;</button>
+        </div>
+        <form action="{{ url_for('add_cred') }}" method="POST" autocomplete="off">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            
+            <div class="form-group">
+                <label for="add-service">Service / Website</label>
+                <input type="text" id="add-service" name="service_name" class="input-control" required placeholder="e.g., google.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="add-username">Username / Email</label>
+                <input type="text" id="add-username" name="username" class="input-control" required placeholder="Enter username">
+            </div>
+            
+            <div class="form-group">
+                <label for="add-password">Password</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="add-password" name="password" class="input-control" required placeholder="Enter or generate password">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="generatePasswordForField('add-password')">Generate</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="add-category">Category</label>
+                <select id="add-category" name="category" class="input-control">
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Social">Social</option>
+                    <option value="Other" selected>Other</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save Credential</button>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Credential Modal -->
+<div class="modal" id="edit-modal">
+    <div class="modal-content glass-panel fade-in">
+        <div class="modal-header">
+            <h3 class="modal-title">Edit Credential</h3>
+            <button class="close-btn" onclick="closeModal('edit-modal')">&times;</button>
+        </div>
+        <form id="edit-form" action="" method="POST" autocomplete="off">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            
+            <div class="form-group">
+                <label for="edit-service">Service / Website</label>
+                <input type="text" id="edit-service" name="service_name" class="input-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-username">Username / Email</label>
+                <input type="text" id="edit-username" name="username" class="input-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-password">Password</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="edit-password" name="password" class="input-control" required>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="generatePasswordForField('edit-password')">Generate</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-category">Category</label>
+                <select id="edit-category" name="category" class="input-control">
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Social">Social</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Update Credential</button>
+        </form>
+    </div>
+</div>
+
+<!-- Hidden global form for credential deletion -->
+<form id="delete-form" action="" method="POST" style="display: none;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+</form>
+{% endblock %}
